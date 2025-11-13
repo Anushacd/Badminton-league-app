@@ -1,0 +1,24 @@
+<h2 class="mb-3">🏸 Match Results</h2>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Player A</th>
+      <th>Player B</th>
+      <th>Winner</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @matches.each do |match| %>
+      <tr>
+        <td><%= match.player_a.name %></td>
+        <td><%= match.player_b.name %></td>
+        <td><%= match.winner.name %></td>
+        <td><%= match.created_at.strftime("%b %d, %Y") %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "➕ Record New Match", new_match_path, class: "btn btn-primary" %>

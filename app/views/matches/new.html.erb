@@ -1,0 +1,20 @@
+<h2>Record a Match</h2>
+
+<%= form_with model: @match, local: true, class: "mt-3" do |f| %>
+  <div class="mb-3">
+    <%= f.label :player_a_id, "Player A", class: "form-label" %>
+    <%= f.collection_select :player_a_id, @players, :id, :name, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :player_b_id, "Player B", class: "form-label" %>
+    <%= f.collection_select :player_b_id, @players, :id, :name, {}, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= f.label :winner_id, "Winner", class: "form-label" %>
+    <%= f.collection_select :winner_id, @players, :id, :name, {}, class: "form-select" %>
+  </div>
+
+  <%= f.submit "Save Match", class: "btn btn-success" %>
+<% end %>

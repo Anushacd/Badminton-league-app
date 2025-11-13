@@ -1,0 +1,33 @@
+<h2 class="mb-3">🏅 Player Rankings</h2>
+
+<table class="table table-striped table-hover align-middle">
+  <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Name</th>
+      <th scope="col">Wins</th>
+      <th scope="col">Losses</th>
+      <th scope="col"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @players.each_with_index do |player, index| %>
+      <tr>
+        <th scope="row"><%= index + 1 %></th>
+        <td><%= player.name %></td>
+        <td><%= player.wins %></td>
+        <td><%= player.losses %></td>
+        <td>
+            <%= button_to "Remove",
+              player_path(player),
+              method: :delete,
+              data: { confirm: "Are you sure?" },
+              class: "btn btn-sm btn-danger" %>   
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to "➕ Add Player", new_player_path, class: "btn btn-primary mt-2" %>
