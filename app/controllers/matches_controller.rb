@@ -18,6 +18,12 @@ class MatchesController < ApplicationController
     end
   end
 
+  def destroy
+    @match = Match.includes(:player_a, :player_b, :winner).find(params[:id])
+    @match.destroy
+    redirect_to matches_path, notice: "Player removed!"
+  end
+
   private
 
   def match_params
