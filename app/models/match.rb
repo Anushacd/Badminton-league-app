@@ -5,7 +5,7 @@ class Match < ApplicationRecord
 
   validate :players_cannot_be_same
 
-  after_create :update_player_records
+  after_commit :update_player_records, on: [:create, :destroy]
 
   private
 
@@ -15,7 +15,13 @@ class Match < ApplicationRecord
 
   def update_player_records
     loser = (winner == player_a) ? player_b : player_a
-    winner.record_win
-    loser.record_loss
+    return unless winner && loser
+    if destroyed?
+      winner.decrement!(:wins)
+      loser.decrement!(:losses)
+    else
+      winner.record_win
+      loser.record_loss
+    end
   end
 end
